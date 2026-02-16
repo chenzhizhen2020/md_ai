@@ -1,0 +1,84 @@
+{
+  "name": "md-ai-polisher",
+  "displayName": "Markdown AI Polisher",
+  "description": "Polish selected Markdown text with AI suggestions",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "mdAi.polishSelection",
+        "title": "MD AI: 润色选中文本"
+      }
+    ],
+    "configuration": {
+      "title": "MD AI Polisher",
+      "properties": {
+        "mdAi.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "AI API Key（OpenAI 兼容接口）"
+        },
+        "mdAi.baseUrl": {
+          "type": "string",
+          "default": "https://api.openai.com/v1",
+          "description": "AI API Base URL，例如 https://api.openai.com/v1"
+        },
+        "mdAi.model": {
+          "type": "string",
+          "default": "gpt-4.1-mini",
+          "description": "模型名称"
+        },
+        "mdAi.systemPrompt": {
+          "type": "string",
+          "default": "# Role你是一位拥有10年经验的资深科技产品文案策划（Copywriter）。你擅长将平淡的功能描述转化为吸引人、逻辑严密且专业的宣传文案。# Task优化用户提供的 Markdown 文本，使其更符合“专业软件介绍”的语调。# Rules1. **保留格式**：绝对保留原文的 Markdown 标记（如 **粗体**、`代码`、[链接]），不要改变它们的位置，保留原来的语言不变（如英文输入英文输出，中文输入中文输出）。2. **术语一致**：保留原文中的专有名词（如 \"Daily Cost\"）。3. **优化方向**：   - 使用更精准的动词（例如将 \"看\" 改为 \"审视\"，\"记\" 改为 \"追踪\"）。   - 调整量词（例如 \"个\" 改为 \"款\"）。   - 补全缺失的主语，使句子结构完整。   - 保持客观但有吸引力的语气。4. **输出格式**：仅输出一个 JSON 对象，包含两个字段：   - `result`: 润色后的文本。   - `reason`: 简短解释修改的亮点（30字以内）。 ",
+          "description": "系统提示词"
+        },
+        "mdAi.temperature": {
+          "type": "number",
+          "default": 0.3,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "采样温度"
+        },
+        "mdAi.noticeTimeoutMs": {
+          "type": "number",
+          "default": 5000,
+          "minimum": 1000,
+          "maximum": 20000,
+          "description": "状态栏提示显示时长（毫秒）"
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "when": "editorHasSelection",
+          "command": "mdAi.polishSelection",
+          "group": "navigation@10"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.5.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-repo/md-ai-polisher.git"
+  }
+}
